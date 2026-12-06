@@ -1,0 +1,92 @@
+# Reusable CI for Laravel apps in the Sanuk-Development org.
+# Call it from a repo with workflow-templates/laravel-ci.yml (Actions → New workflow → Sanuk Laravel CI).
+name: Laravel CI
+
+on:
+  workflow_call:
+    inputs:
+      php-version:
+        type: string
+        default: "8.4"
+      node:
+        description: Build front-end assets (npm ci && npm run build) before tests
+        type: boolean
+        default: true
+      node-version:
+        type: string
+        default: "22"
+      pint:
+        description: Run Laravel Pint in test mode
+        type: boolean
+        default: true
+      test-command:
+        type: string
+        default: php artisan test
+    secrets:
+      COMPOSER_AUTH:
+        description: Optional Composer auth JSON, for private packages such as Laravel Nova
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ inputs.php-version }}
+          extensions: mbstring, pdo_sqlite, bcmath, intl, gd, zip
+          coverage: none
+
+      - name: Composer cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ inputs.php-version }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ inputs.php-version }}-
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+
+      - uses: actions/setup-node@v4
+        if: inputs.node
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Build assets
+        if: inputs.node
+        run: npm ci && npm run build
+
+      - name: Prepare app
+        run: |
+          cp -n .env.example .env || true
+          php artisan key:generate --force
+
+      - name: Run tests
+        run: ${{ inputs.test-command }}
+
+  pint:
+    name: pint
+    if: inputs.pint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ inputs.php-version }}
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
+      - run: vendor/bin/pint --test

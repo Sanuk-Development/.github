@@ -1,0 +1,17 @@
+name: Feature or enhancement
+description: Something new, or an improvement to something that exists
+type: Feature
+projects: ["Sanuk-Development/1"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be possible afterwards, and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Ideas, links, constraints.

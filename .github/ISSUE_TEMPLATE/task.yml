@@ -1,0 +1,15 @@
+name: Task
+description: Maintenance, infrastructure or any other piece of work
+type: Task
+projects: ["Sanuk-Development/1"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when

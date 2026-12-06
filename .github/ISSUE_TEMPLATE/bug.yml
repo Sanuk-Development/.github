@@ -1,0 +1,34 @@
+name: Bug
+description: Something is broken or behaving wrongly
+type: Bug
+projects: ["Sanuk-Development/1"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - Production
+        - Staging
+        - Local
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Laravel log lines, error pages or screenshots. Remove any secrets or customer data first.
