@@ -5,6 +5,15 @@ on:
   push:
     branches: [$default-branch]
 
+# A newer push to the same PR supersedes the run in flight.
+# Pushes to the default branch always finish.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
   ci:
     uses: Sanuk-Development/.github/.github/workflows/laravel-ci.yml@main
@@ -12,5 +21,6 @@ jobs:
     secrets: inherit
     with:
       php-version: "8.4"
-      node: true
-      pint: true
+      prettier: true
+      build: true
+      tests: false

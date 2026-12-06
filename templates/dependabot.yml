@@ -1,28 +1,21 @@
 # Copy to .github/dependabot.yml in a repo when it joins the org.
-# Delete any ecosystem the repo doesn't use (for example npm in an API-only app).
+# Same as DareToDream: keeps the SHA-pinned GitHub Actions current.
+# Composer and npm are left out on purpose: dependency updates are done by
+# hand, and some packages (e.g. stancl/tenancy on dev-master) must never be
+# re-resolved. Security alerts still arrive for them via the org config.
 version: 2
 updates:
-  - package-ecosystem: composer
-    directory: /
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: "weekly"
+    # Wait five days after a release before proposing it.
+    cooldown:
+      default-days: 5
     groups:
-      composer-minor-patch:
-        update-types: [minor, patch]
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-      day: monday
-    groups:
-      npm-minor-patch:
-        update-types: [minor, patch]
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
+      github-actions:
+        patterns:
+          - "*"
+    # Use the repo's own label instead of Dependabot creating `dependencies`.
+    labels:
+      - "type:chore"

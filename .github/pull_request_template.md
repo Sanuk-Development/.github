@@ -1,12 +1,34 @@
-## What changed
+## Linked Issue(s)
 
-<!-- One or two sentences. Link the issue: Closes #123 -->
+<!-- Refs #N, or Part of #N for a partial delivery. Avoid closing keywords: close issues manually once the change is verified on staging. -->
 
-## How it was tested
+Refs #
 
-- [ ] Tests pass locally
-- [ ] Checked in the browser (if it changes anything visible)
+## What Changed
 
-## Deploy notes
+<!-- One-paragraph summary of the change. -->
 
-<!-- Migrations, new env vars, queue or scheduler changes, cache clears. Write "None" if nothing. -->
+## Why
+
+<!-- Rationale. Link to issue/discussion if context is there. -->
+
+## Testing Notes
+
+<!-- How did you verify this works? What did you test? What couldn't you test? -->
+
+- [ ] Tested locally
+- [ ] Tests added / updated
+- [ ] Tested on staging (after merge)
+
+## User-Facing Change?
+
+- [ ] Yes — needs a changelog entry after release
+- [ ] No — internal only
+
+## Migration / Deployment Notes
+
+<!-- Any out-of-band steps? Migrations? Config changes? Cache clears? -->
+
+## Screenshots / Recordings
+
+<!-- For UI changes. -->

@@ -1,6 +1,6 @@
 {
   "name": "Sanuk Laravel CI",
-  "description": "Runs the Laravel test suite and Pint on every pull request, using the org's shared workflow.",
+  "description": "Pint, Prettier and the asset build on every pull request (tests optional), using the org's shared workflow.",
   "iconName": "octicon checklist",
   "categories": ["PHP", "Laravel"],
   "filePatterns": ["^artisan$", "^composer\\.json$"]

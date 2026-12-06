@@ -1,24 +1,36 @@
-# Reusable CI for Laravel apps in the Sanuk-Development org.
-# Call it from a repo with workflow-templates/laravel-ci.yml (Actions → New workflow → Sanuk Laravel CI).
+# Shared CI for Laravel apps in the Sanuk-Development org, modelled on
+# DareToDream's ci.yml: style and the build by default, tests opt-in.
+#
+# Call it from a repo with workflow-templates/laravel-ci.yml
+# (Actions → New workflow → Sanuk Laravel CI), or from a deploy workflow
+# before it ships, the way DareToDream's deploy.yml calls its ci.yml.
+#
+# The check shows as `<caller job> / ci`, e.g. `ci / ci`. That's the name to
+# add as a required check in the production-default ruleset.
 name: Laravel CI
 
 on:
   workflow_call:
     inputs:
       php-version:
+        description: Match the Forge sites (8.4 today)
         type: string
         default: "8.4"
-      node:
-        description: Build front-end assets (npm ci && npm run build) before tests
-        type: boolean
-        default: true
       node-version:
         type: string
         default: "22"
-      pint:
-        description: Run Laravel Pint in test mode
+      prettier:
+        description: Run `npm run format:check` (needs that script in package.json)
         type: boolean
         default: true
+      build:
+        description: Run `npm run build`
+        type: boolean
+        default: true
+      tests:
+        description: Run the test suite. Off by default, as in DareToDream, so CI stays fast; tests run locally.
+        type: boolean
+        default: false
       test-command:
         type: string
         default: php artisan test
@@ -31,62 +43,55 @@ permissions:
   contents: read
 
 jobs:
-  tests:
-    name: tests
+  ci:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-      DB_CONNECTION: sqlite
-      DB_DATABASE: ":memory:"
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: shivammathur/setup-php@v2
+    steps:
+      # Pinned to the same commits as DareToDream's workflows.
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ inputs.php-version }}
-          extensions: mbstring, pdo_sqlite, bcmath, intl, gd, zip
+          tools: composer:v2
           coverage: none
 
-      - name: Composer cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.composer/cache/files
-          key: composer-${{ inputs.php-version }}-${{ hashFiles('composer.lock') }}
-          restore-keys: composer-${{ inputs.php-version }}-
-
-      - run: composer install --no-interaction --prefer-dist --no-progress
-
-      - uses: actions/setup-node@v4
-        if: inputs.node
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node-version }}
           cache: npm
 
-      - name: Build assets
-        if: inputs.node
-        run: npm ci && npm run build
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
 
-      - name: Prepare app
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Prepare the environment
         run: |
-          cp -n .env.example .env || true
-          php artisan key:generate --force
+          cp .env.example .env
+          php artisan key:generate
 
-      - name: Run tests
+      # Style first: they're the fastest to fail.
+      - name: Pint
+        run: vendor/bin/pint --test
+
+      - name: Prettier
+        if: inputs.prettier
+        run: npm run format:check
+
+      - name: Build assets
+        if: inputs.build
+        run: npm run build
+
+      - name: Tests
+        if: inputs.tests
         run: ${{ inputs.test-command }}
-
-  pint:
-    name: pint
-    if: inputs.pint
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ inputs.php-version }}
-          coverage: none
-      - run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
-      - run: vendor/bin/pint --test
