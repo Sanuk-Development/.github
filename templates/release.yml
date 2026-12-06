@@ -1,0 +1,36 @@
+# Copy to .github/release.yml so GitHub groups auto-generated release notes by label.
+changelog:
+  categories:
+    # GitHub puts each pull request in the first category it matches, so this
+    # one lifts anything flagged as visible to the top, out of its type bucket.
+    # changelog:include marks changes someone outside the codebase would
+    # notice .
+    - title: Highlights
+      labels:
+        - changelog:include
+
+    - title: Features
+      labels:
+        - type:feature
+
+    - title: Bug fixes
+      labels:
+        - type:bug
+
+    - title: Tech debt
+      labels:
+        - type:debt
+
+    - title: Documentation
+      labels:
+        - type:docs
+
+    - title: Chores
+      labels:
+        - type:chore
+
+    # Anything that reached main without a type: label. Kept on purpose: a
+    # silent drop would make the notes look complete while leaving work out.
+    - title: Other
+      labels:
+        - '*'

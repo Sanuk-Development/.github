@@ -1,0 +1,70 @@
+name: Feature Request
+description: New functionality or significant enhancement
+title: "[Feature]: "
+type: Feature
+labels: ["type:feature", "needs:triage"]
+projects: ["Sanuk-Development/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Title rule:** 3–4 words after the `[Feature]: ` prefix, naming the objective. No sentences, no rationale — that belongs in the fields below.
+        > ✅ `[Feature]: Bulk invoice export`
+        > ❌ `[Feature]: We should let users export all of their invoices at once so they can hand them to their accountant`
+        >
+        > **Exception — sub-issues of an Epic.** Carry a `Phase X: ` marker after the prefix; the 3–4 word budget is counted *after* that marker. Do **not** repeat the Epic's title — the native sub-issue link already establishes the parent.
+        > ✅ `[Feature]: Phase 2: Unsaved-changes guard`
+        >
+        > **This body is the original record.** Later findings are appended below it as dated updates — it is never rewritten. An Epic parent is not implemented directly: each sub-issue is planned and delivered on its own.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is this feature?
+      description: One-paragraph description of the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Stated Goal
+      description: What should this feature enable users to do?
+    validations:
+      required: true
+  - type: textarea
+    id: pain
+    attributes:
+      label: Pain Point (Optional)
+      description: What current friction does this address?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What does "done" look like? Use a checklist.
+      placeholder: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: scope-out
+    attributes:
+      label: Explicitly Out of Scope
+      description: What is this feature NOT doing in this iteration?
+  - type: textarea
+    id: staging
+    attributes:
+      label: Staging Validation
+      description: What gets checked on staging before this is called done? One box per thing you will actually click, run, or query.
+      placeholder: |
+        - [ ]
+        - [ ]
+  - type: textarea
+    id: split
+    attributes:
+      label: Split Plan (for Epics)
+      description: If this is too big for one release, list the phases. Each phase should be a separate sub-issue.
+      placeholder: |
+        Phase 1:
+        Phase 2:
+        Phase 3:

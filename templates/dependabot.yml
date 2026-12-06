@@ -1,0 +1,21 @@
+# Copy to .github/dependabot.yml in a repo when it joins the org.
+# Same as DareToDream: keeps the SHA-pinned GitHub Actions current.
+# Composer and npm are left out on purpose: dependency updates are done by
+# hand, and some packages (e.g. stancl/tenancy on dev-master) must never be
+# re-resolved. Security alerts still arrive for them via the org config.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait five days after a release before proposing it.
+    cooldown:
+      default-days: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    # Use the repo's own label instead of Dependabot creating `dependencies`.
+    labels:
+      - "type:chore"

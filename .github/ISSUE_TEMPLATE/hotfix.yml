@@ -1,0 +1,41 @@
+name: Hotfix (Production Fire)
+description: Production is broken. Skips normal staging path.
+title: "[Hotfix]: "
+type: Bug
+labels: ["type:bug", "severity:critical", "priority:P0", "route:hotfix", "needs:triage"]
+projects: ["Sanuk-Development/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Use this only for genuine production fires.** If unsure, use the standard Bug Report template instead.
+        >
+        > **Title rule:** 3–4 words after the `[Hotfix]: ` prefix, naming what's broken. No sentences — detail goes in the fields below.
+        > ✅ `[Hotfix]: Checkout returns 500`
+        > ❌ `[Hotfix]: Customers can't complete checkout because the payment intent call is throwing on live keys`
+  - type: textarea
+    id: whats-burning
+    attributes:
+      label: What's on fire?
+      description: Brief description of what's broken in production.
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Who's Affected
+      description: Which users, accounts or tenants are impacted? All? Some? Specific?
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current Workaround (if any)
+      description: Is there anything users can do in the meantime?
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed Fix
+      description: What's the plan? Keep it small and isolated.
+    validations:
+      required: true

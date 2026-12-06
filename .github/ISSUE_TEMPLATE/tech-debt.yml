@@ -1,0 +1,65 @@
+name: Tech Debt
+description: Refactor, cleanup, or deferred work
+title: "[Tech Debt]: "
+type: Maintenance
+labels: ["type:tech-debt", "needs:triage"]
+projects: ["Sanuk-Development/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Title rule:** 3–4 words after the `[Tech Debt]: ` prefix, naming the objective. No sentences, no rationale — that belongs in the fields below.
+        > ✅ `[Tech Debt]: Consolidate pricing services`
+        > ❌ `[Tech Debt]: There are three different services that all calculate line item pricing and they have drifted apart`
+        >
+        > **Exception — sub-issues of an Epic.** Carry a `Phase X: ` marker after the prefix; the 3–4 word budget is counted *after* that marker.
+        > ✅ `[Tech Debt]: Phase 2: Consolidate pricing services`
+        >
+        > **This body is the original record.** Later findings are appended below it as dated updates — it is never rewritten.
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs attention?
+      description: Describe the technical debt.
+    validations:
+      required: true
+  - type: dropdown
+    id: pain
+    attributes:
+      label: Current Pain Level
+      options:
+        - High (slowing down current work)
+        - Medium (friction but manageable)
+        - Low (would be nice to address)
+        - Risk (no current pain but increases future risk)
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed Approach (Optional)
+      description: Rough thoughts on how to tackle this.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What does "done" look like? Use a checklist. Without this there is nothing to review the PR against.
+      placeholder: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: scope-out
+    attributes:
+      label: Explicitly Out of Scope
+      description: What is this NOT touching? Name shared code paths that must be left alone.
+  - type: textarea
+    id: staging
+    attributes:
+      label: Staging Validation
+      description: What gets checked on staging before this is called done? One box per thing you will actually click, run, or query.
+      placeholder: |
+        - [ ]
+        - [ ]

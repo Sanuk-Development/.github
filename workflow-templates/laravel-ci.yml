@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [$default-branch]
+
+# A newer push to the same PR supersedes the run in flight.
+# Pushes to the default branch always finish.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: Sanuk-Development/.github/.github/workflows/laravel-ci.yml@main
+    # Remove "secrets: inherit" if the repo needs no private Composer packages.
+    secrets: inherit
+    with:
+      php-version: "8.4"
+      prettier: true
+      build: true
+      tests: false

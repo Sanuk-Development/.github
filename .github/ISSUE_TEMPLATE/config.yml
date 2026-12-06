@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sentry Error Tracking
+    url: https://sentry.io
+    about: For production errors auto-captured by Sentry, create the GitHub issue from the Sentry UI directly so they're cross-linked.
